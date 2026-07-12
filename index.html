@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo usamos la IA en Adrihosan — Podcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turquesa:#4dd2d0;
+    --petroleo:#3f6f7b;
+    --profundo:#102e35;
+    --tinta:#eaf6f6;
+    --tinta-suave:#9fc3c6;
+    --panel:rgba(255,255,255,.05);
+    --borde:rgba(77,210,208,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:var(--profundo);
+    color:var(--tinta);
+    line-height:1.55;
+  }
+  .slide{
+    min-height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:56px clamp(24px,7vw,110px);
+    position:relative;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    background:
+      radial-gradient(1000px 500px at 85% -10%, rgba(77,210,208,.08), transparent 60%),
+      radial-gradient(800px 400px at -10% 110%, rgba(63,111,123,.18), transparent 60%);
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--turquesa);margin-bottom:18px;
+  }
+  .chip::before{content:'';width:34px;height:2px;background:var(--turquesa);display:inline-block}
+  h1{font-size:clamp(34px,5.4vw,66px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+  h2{font-size:clamp(26px,3.6vw,44px);font-weight:700;line-height:1.12;margin-bottom:26px;max-width:22ch}
+  h2 em{color:var(--turquesa);font-style:normal}
+  h1 em{color:var(--turquesa);font-style:normal}
+  .sub{color:var(--tinta-suave);font-size:clamp(15px,1.6vw,19px);max-width:62ch}
+  .grid{display:grid;gap:16px;margin-top:8px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{
+    background:var(--panel);
+    border:1px solid rgba(255,255,255,.08);
+    border-left:3px solid var(--turquesa);
+    border-radius:12px;
+    padding:18px 20px;
+  }
+  .card h3{font-size:15px;font-weight:700;color:var(--turquesa);margin-bottom:6px;letter-spacing:.02em}
+  .card p{font-size:14.5px;color:var(--tinta);opacity:.92}
+  .card p b{color:#fff}
+  ul.clean{list-style:none;display:grid;gap:12px;margin-top:6px}
+  ul.clean li{
+    padding:13px 18px;background:var(--panel);border-radius:10px;
+    border:1px solid rgba(255,255,255,.07);font-size:15.5px;
+  }
+  ul.clean li::before{content:'▸';color:var(--turquesa);font-weight:700;margin-right:10px}
+  ul.clean li b{color:#fff}
+  .quote{
+    margin-top:26px;padding:20px 26px;
+    background:linear-gradient(90deg,rgba(77,210,208,.12),rgba(77,210,208,.03));
+    border-left:4px solid var(--turquesa);border-radius:0 12px 12px 0;
+    font-size:clamp(16px,2vw,21px);font-weight:600;color:#fff;max-width:70ch;
+  }
+  .quote .who{display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
+  .warn{
+    margin-top:20px;padding:16px 20px;border-radius:12px;
+    background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.35);
+    font-size:14.5px;color:#ffe9a8;max-width:75ch;
+  }
+  .warn b{color:#ffd766}
+  .num{font-size:clamp(34px,4.5vw,56px);font-weight:800;color:var(--turquesa);line-height:1}
+  .num-label{font-size:13.5px;color:var(--tinta-suave);margin-top:6px}
+  .timeline{display:grid;gap:0;margin-top:10px}
+  .t-row{display:grid;grid-template-columns:92px 1fr;gap:20px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.1);align-items:baseline}
+  .t-year{font-weight:800;color:var(--turquesa);font-size:19px}
+  .t-txt{font-size:15.5px}
+  .t-txt b{color:#fff}
+  .foot{
+    position:absolute;bottom:18px;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0 clamp(24px,7vw,110px);
+    font-size:11.5px;letter-spacing:.1em;color:rgba(159,195,198,.55);text-transform:uppercase;
+  }
+  .foot .brand b{color:var(--turquesa)}
+  .cover{align-items:flex-start;text-align:left;background:
+      radial-gradient(1200px 600px at 75% 20%, rgba(77,210,208,.14), transparent 60%),
+      radial-gradient(900px 500px at 10% 100%, rgba(63,111,123,.25), transparent 65%)}
+  .cover .tagline{
+    margin-top:26px;display:inline-block;padding:10px 22px;border:1.5px solid var(--turquesa);
+    border-radius:999px;color:var(--turquesa);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;
+  }
+  .cover .hint{margin-top:44px;font-size:13px;color:var(--tinta-suave)}
+  .kbd{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:1px 8px;font-size:12px;background:rgba(255,255,255,.06)}
+  #bar{position:fixed;top:0;left:0;height:3px;background:var(--turquesa);width:0%;z-index:50;transition:width .2s}
+  #count{position:fixed;bottom:16px;right:20px;z-index:50;font-size:12px;font-weight:600;color:var(--tinta-suave);background:rgba(16,46,53,.8);padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+  .rounds{display:grid;gap:10px;margin-top:14px}
+  .round{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline;background:var(--panel);border-radius:10px;padding:12px 16px;border:1px solid rgba(255,255,255,.07)}
+  .round .r{font-weight:800;color:var(--turquesa);font-size:14px;letter-spacing:.06em}
+  .round p{font-size:14.5px}
+  .round.win{border-color:var(--borde);background:rgba(77,210,208,.1)}
+  .round.win .r{color:#fff}
+  .frases{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .frases .f{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;font-size:15px;font-weight:600;color:#fff}
+  .frases .f::before{content:'“';color:var(--turquesa);font-size:26px;line-height:0;vertical-align:-6px;margin-right:4px}
+  @media (max-width:640px){
+    .slide{padding:48px 22px 70px}
+    .foot{padding:0 22px}
+    .t-row{grid-template-columns:64px 1fr;gap:12px}
+  }
+  @media print{
+    html{scroll-snap-type:none}
+    .slide{min-height:auto;page-break-after:always;border:none}
+    #bar,#count{display:none}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="count">1 / 21</div>
+
+<!-- 1 · PORTADA -->
+<section class="slide cover">
+  <div class="chip">Podcast · Martes 14 de julio de 2026</div>
+  <h1>Cómo usamos la <em>IA</em> en Adrihosan</h1>
+  <p class="sub" style="margin-top:18px">Una tienda real de azulejos y baños, 33.000 productos, y una inteligencia artificial metida hasta la cocina del negocio. No es teoría: es facturación.</p>
+  <span class="tagline">Sin humo, resultados</span>
+  <p class="hint">Navega con <span class="kbd">→</span> <span class="kbd">←</span> o haciendo scroll · <span class="kbd">Ctrl/Cmd + P</span> para imprimir la chuleta</p>
+  <div class="foot"><span class="brand"><b>Adrihosan</b> · adrihosan.com</span><span>Ricardo Hoyos Pérez</span></div>
+</section>
+
+<!-- 2 · QUIÉN HABLA -->
+<section class="slide">
+  <div class="chip">Quién habla</div>
+  <h2>Ricardo Hoyos — <em>oficio primero</em>, IA después</h2>
+  <div class="grid g3">
+    <div class="card"><h3>El oficio</h3><p>Biólogo de formación. <b>+30 años</b> en materiales de construcción, <b>ecommerce desde 2007</b>. "Lo primero que vendimos fue una bañera de 2.000 € en WordPress con Magento."</p></div>
+    <div class="card"><h3>La empresa</h3><p><b>Adrihosan</b>, con Amparo: azulejos, baldosa hidráulica, platos de ducha, mamparas, muebles de baño. Showroom en <b>Russafa (Valencia)</b>. Ecommerce nacional, <b>~33.000 productos</b>.</p></div>
+    <div class="card"><h3>El arco IA</h3><p>2023: alumno de máster. 2025-26: <b>profesor en Boluda.com</b>, formador de empresas, referente en Los Locos de la IA.</p></div>
+  </div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>02</span></div>
+</section>
+
+<!-- 3 · TESIS -->
+<section class="slide">
+  <div class="chip">La tesis del episodio</div>
+  <h2>La IA no entró como un chatbot. Entró como <em>infraestructura</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3>Idea fuerza 1</h3><p><b>La IA no sustituye al que sabe. Multiplica al que sabe.</b> El SEO de 33.000 productos no lo hace la IA sola: lo hace quien sabe qué pregunta la gente cuando reforma un baño.</p></div>
+    <div class="card"><h3>Idea fuerza 2</h3><p><b>Lo que no está sistematizado, no escala.</b> Las skills no son prompts: son manuales de procedimiento versionados que la IA lee antes de tocar nada.</p></div>
+    <div class="card"><h3>Idea fuerza 3</h3><p><b>Infraestructura propia.</b> n8n autoalojado, Whisper local, Pinecone, API propia con el ERP. Automatizando desde 2018: <b>la IA no fue el principio, fue el acelerador.</b></p></div>
+  </div>
+  <div class="quote">"No uso IA. He construido una empresa donde la IA trabaja."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>03</span></div>
+</section>
+
+<!-- 4 · ARCO -->
+<section class="slide">
+  <div class="chip">El arco narrativo</div>
+  <h2>Sin la caída, <em>no hay historia</em></h2>
+  <div class="timeline">
+    <div class="t-row"><span class="t-year">2018</span><span class="t-txt">Nace Adrihosan — con 11 años de ecommerce previos a cuestas.</span></div>
+    <div class="t-row"><span class="t-year">2023</span><span class="t-txt">Entra la IA. SEO+IA → <b>"despegamos como un cohete: top 3 en más de 1.000 keywords".</b></span></div>
+    <div class="t-row"><span class="t-year">2024</span><span class="t-txt">Estancamiento. Arquitectura SEO enorme con GPTs. Hype.</span></div>
+    <div class="t-row"><span class="t-year">jul 2025</span><span class="t-txt"><b>La caída.</b> Visitas y ventas se desploman. "Volví loco a Google: demasiadas categorías, canibalización, web lenta, muchos 404."</span></div>
+    <div class="t-row"><span class="t-year">2026</span><span class="t-txt"><b>La reconstrucción con Claude Code</b> — y el ecosistema de agentes en producción.</span></div>
+  </div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>04</span></div>
+</section>
+
+<!-- 5 · CASO 1 · LOCURA 1 -->
+<section class="slide">
+  <div class="chip">Caso 1 · El titular — Locura 1 de 2</div>
+  <h2>La skill de reels que <em>se automejora</em></h2>
+  <ul class="clean">
+    <li>Le das <b>una idea</b> → escribe el <b>guion</b> para que Ricardo grabe el vídeo.</li>
+    <li><b>Edita el vídeo ella sola</b>: corte, B-rolls y la identidad corporativa de la casa.</li>
+    <li>Genera <b>6 vídeos complementarios</b> del mismo tema para completar la semana — con <b>Magnific</b> para generar vídeo.</li>
+    <li>Hasta <b>la música de los shorts la generamos con Gemini</b> — música propia, cero bloqueos de copyright en YouTube.</li>
+    <li>Publica sola a través de <b>Metricool</b>. Y es una skill que <b>se automejora</b>: cada ronda edita mejor que la anterior.</li>
+  </ul>
+  <div class="quote">"Yo pongo la idea y la cara. La IA pone el guion, la edición, los seis vídeos que completan la semana y la publicación."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>05</span></div>
+</section>
+
+<!-- 6 · CASO 1 · LOCURA 2 -->
+<section class="slide">
+  <div class="chip">Caso 1 · El titular — Locura 2 de 2</div>
+  <h2>Imágenes para redes <em>desde un Sheets</em></h2>
+  <ul class="clean">
+    <li>Automatización en <b>n8n</b>: parte de <b>una idea apuntada en un Google Sheets</b>.</li>
+    <li>Genera las <b>imágenes para redes con la identidad corporativa</b>.</li>
+    <li>El modelo es <b>image-2 de ChatGPT</b>: hace el <b>texto perfecto</b> dentro de la imagen y <b>respeta las fotos de los productos</b> sin inventárselas.</li>
+    <li><b>Cada paso lo autoriza Ricardo</b> — compuertas humanas, no piloto ciego.</li>
+    <li>Publica sola a través de <b>Metricool</b>.</li>
+  </ul>
+  <div class="card" style="margin-top:16px"><h3>El cierre del círculo — las dos locuras</h3><p>Ambas publican por Metricool y, aprovechando las <b>estadísticas de Metricool + vidIQ</b>, <b>se automejoran</b> para encontrar lo que mejor funciona.</p></div>
+  <div class="quote">"Mi contenido aprende de sus propias estadísticas: lo que funciona se repite, lo que no, se descarta solo."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>06</span></div>
+</section>
+
+<!-- 6 · CASO 2 -->
+<section class="slide">
+  <div class="chip">Caso 2 · El más rentable, el menos vistoso</div>
+  <h2>Pedido web → <em>CRM</em> → <em>ERP</em></h2>
+  <ul class="clean">
+    <li>Un cliente compra en la tienda → se crea el trato en <b>Pipedrive</b> y el cliente se da de alta o actualiza en <b>Velneo/NexoGes</b> vía API.</li>
+    <li><b>Upsert por CIF</b>: si existe, modifica; si no, alta. Normaliza dirección, tipo de vía y forma de pago.</li>
+    <li><b>Cero tecleo manual, cero duplicados.</b> API propia, anterior a los LLMs: la automatización viene de lejos.</li>
+    <li>Y la otra mitad: <b>Claude ahora LEE ese CRM</b> — tasa de cierre real por cohortes, facturado vs perdido, en segundos.</li>
+  </ul>
+  <div class="quote">"El pedido entra en la web y aparece solo en el CRM y en el ERP. Ese ahorro no se ve en ninguna foto, pero es el que paga."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>07</span></div>
+</section>
+
+<!-- 7 · CASO 3 -->
+<section class="slide">
+  <div class="chip">Caso 3 · SEO local en piloto automático</div>
+  <h2>Reseñas de Google: <em>todas contestadas</em>, ninguna a mano</h2>
+  <ul class="clean">
+    <li>Lee las reseñas nuevas de <b>Google Business Profile</b>.</li>
+    <li><b>Claude redacta</b> la respuesta con el tono de la casa.</li>
+    <li>La <b>publica</b>, la registra en una hoja y manda email de confirmación.</li>
+    <li>Resultado: <b>cero reseñas sin contestar</b>. Oro para SEO local, y se entiende a la primera.</li>
+  </ul>
+  <div class="quote">"No he contestado una reseña a mano en meses. Y las contesto todas."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>08</span></div>
+</section>
+
+<!-- 8 · CASO 4 -->
+<section class="slide">
+  <div class="chip">Caso 4 · Reservas de showroom</div>
+  <h2>Nuestro propio <em>Calendly</em> dentro de WordPress</h2>
+  <ul class="clean">
+    <li>El cliente elige día y hora en <b>/contacto/</b> → cita creada sola en Google Calendar, confirmación por email, recordatorio 24 h, auto-cancelación y <b>lead en Pipedrive</b>. Presencial (Russafa) o videollamada.</li>
+    <li><b>Por qué clonarlo:</b> control total, cero cuota mensual, y las tres piezas cosidas (Calendar + correo + CRM) sin fugas de datos a terceros.</li>
+    <li>Reglas de negocio en el código: citas de 45 min + 15 de margen, mínimo 12 h de antelación, máximo 4 semanas.</li>
+    <li>Se vigila solo: <b>healthcheck diario</b> que refresca el token de Google y manda alarma antes de que un cliente vea el calendario roto.</li>
+  </ul>
+  <div class="quote">"Nos hicimos nuestro propio Calendly: cita en el calendario, lead en el CRM y recordatorio al cliente. Cero cuota mensual."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>09</span></div>
+</section>
+
+<!-- 9 · GUERRA CACHÉ -->
+<section class="slide">
+  <div class="chip">La batallita del episodio</div>
+  <h2>La guerra contra la <em>caché</em> — 4 rounds</h2>
+  <p class="sub">El calendario decía "no hay huecos" con la agenda vacía. Purgabas la caché, funcionaba… y a las 24 h volvía a romperse.</p>
+  <div class="rounds">
+    <div class="round"><span class="r">ROUND 1</span><p>Cabeceras "no cachear" contra LiteSpeed. <b>No bastó.</b></p></div>
+    <div class="round"><span class="r">ROUND 2</span><p>LiteSpeed servía la respuesta guardada <b>sin ni siquiera ejecutar nuestro código</b>. Ningún truco en PHP podía salvarlo.</p></div>
+    <div class="round"><span class="r">ROUND 3</span><p><b>El giro de guion:</b> el culpable era un <b>nonce caducado</b> incrustado en el HTML cacheado → 403 → el calendario lo leía como "cero huecos". La caducidad era el reloj del bucle.</p></div>
+    <div class="round win"><span class="r">ROUND 4</span><p><b>Victoria por diseño: de GET a POST.</b> Ninguna caché ni CDN del mundo cachea un POST. Imposible servir disponibilidad vieja. Fin de la guerra.</p></div>
+  </div>
+  <div class="quote">"Lo que cambia cada minuto —disponibilidad, stock, precios— jamás debe poder cachearse. No te fíes de las cabeceras: hazlo por POST y se acabó."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>10</span></div>
+</section>
+
+<!-- 10 · CASO 5 -->
+<section class="slide">
+  <div class="chip">Caso 5 · La reconstrucción 2026</div>
+  <h2>SEO industrial sobre <em>33.000 productos</em></h2>
+  <ul class="clean">
+    <li>Keyword research → <b>719 clusters semánticos, 5.151 keywords</b> mapeadas por intención.</li>
+    <li><b>La skill de silo escupe DOS entregables</b>: el <b>wireframe</b> de la categoría y el <b>paquete SEO</b> (metas + copy H2/H3/H4 + FAQs con schema + CTAs, revisando la SERP real antes de escribir).</li>
+    <li><b>Claude Code genera el PHP</b> (plantilla, functions.php, CSS) a partir del wireframe, y <b>desde la terminal accede al WordPress y lo aplica TODO</b> por API — sin tocar el admin. <b>~15 categorías ya publicadas.</b></li>
+    <li><b>Páginas de intención</b>: categorías nuevas contra lo que la gente busca de verdad (Search Console), no contra el catálogo interno.</li>
+    <li>Saneamiento por <b>SQL atómico, siempre con dry-run</b>. Enlazado interno programático, +1.000 soft-404 resueltos.</li>
+    <li>Resultado honesto: velocidad "una animalada" mejor, 404s "un montón" menos, visitas repuntando <b>7-10 %</b> poco a poco.</li>
+  </ul>
+  <div class="quote">"La IA no sabe vender azulejos. Yo sí. Lo que hace la IA es venderlos 33.000 veces a la vez."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>11</span></div>
+</section>
+
+<!-- 11 · CASO 6 -->
+<section class="slide">
+  <div class="chip">Caso 6 · Marketing que se dispara solo</div>
+  <h2>Newsletter y email: <em>el lunes ya está en la calle</em></h2>
+  <ul class="clean">
+    <li><b>Dos flujos n8n encadenados</b>: uno rastrea el contenido de la semana, otro lo renderiza en HTML y deja el <b>borrador listo en Gmail</b>. Tú solo lees y pulsas enviar.</li>
+    <li>El agente elige <b>categoría + buyer persona + productos</b>: los 7 buyer personas no son un PDF muerto, <b>operan dentro del agente</b>.</li>
+    <li>Carritos abandonados + recordatorios por etapas de Pipedrive.</li>
+    <li>Stack: MailRelay + n8n + Pipedrive + WooCommerce.</li>
+  </ul>
+  <div class="quote">"Los buyer personas no nos sirven para tener un PDF bonito. Cambian el mensaje cada vez que publico o mando una newsletter."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>12</span></div>
+</section>
+
+<!-- 12 · CASO 7 -->
+<section class="slide">
+  <div class="chip">Caso 7 · La bandeja deja de ser un pozo</div>
+  <h2>Triaje de correo con <em>Claude</em></h2>
+  <ul class="clean">
+    <li>Entra el correo de comercial@ → Claude clasifica: <b>FAQ simple, consulta compleja o ignorar</b>.</li>
+    <li>Prepara el <b>borrador de respuesta</b> y lo registra.</li>
+    <li>Nació de una auditoría de la bandeja que reveló un patrón muy humano.</li>
+  </ul>
+  <div class="quote">"Le pedí a la IA que auditara mi bandeja de entrada y me sacó los colores: velocísimo con los clientes, procrastinador crónico con Hacienda. La IA como espejo."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>13</span></div>
+</section>
+
+<!-- 13 · CASO 8 -->
+<section class="slide">
+  <div class="chip">Caso 8 · La IA leyendo el negocio</div>
+  <h2>Merchant, Ads y <em>analítica por API</em></h2>
+  <ul class="clean">
+    <li>Feed de Shopping auditado por <b>Content API con scripts propios</b>: <b>7.100 imágenes no válidas detectadas en una tarde</b>.</li>
+    <li>Corrección masiva de marcas en WooCommerce vía CSV + API.</li>
+    <li><b>Google Ads por MCP</b>: Claude consulta campañas y creatividades. Media buyer externo para la operativa, estrategia en casa.</li>
+    <li><b>Informe anual de GA4 generado por script</b> + dashboard de Meta Ads + informes de Search Console.</li>
+  </ul>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>14</span></div>
+</section>
+
+<!-- 14 · CASO 9 -->
+<section class="slide">
+  <div class="chip">Caso 9 · Producción asistida</div>
+  <h2>Contenido y redes: <em>fábrica propia</em></h2>
+  <ul class="clean">
+    <li><b>Mockups de producto</b>: foto real de la hidráulica → vectorización → mockup de estancia. "Vender un suelo que el cliente aún no ha visto puesto."</li>
+    <li><b>185 vídeos transcritos</b> como wiki interna consultable por agentes.</li>
+    <li>Calendario editorial por API en Sheets, retítulos de YouTube optimizados por CTR con vidIQ, blog directo a WordPress.</li>
+    <li><b>Informe GEO</b> (optimización para buscadores con IA): auditoría de cómo leen la web los motores de IA → mejoras que se han notado <b>un huevo, sobre todo en Bing y ChatGPT</b>.</li>
+    <li>Todo el copy pasa por el filtro de <b>buyer persona</b> y por el "humanizador" (quitar patrones de texto-IA).</li>
+  </ul>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>15</span></div>
+</section>
+
+<!-- 16 · PROFESOR EN BOLUDA -->
+<section class="slide">
+  <div class="chip">Autoridad · De alumno a profesor</div>
+  <h2>Profesor en Boluda.com: Claude, Gemini y ahora <em>Hermes</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3>Gemini</h3><p>Curso creado <b>cuando nadie lo usaba todavía</b>.</p></div>
+    <div class="card"><h3>Claude</h3><p>Curso creado <b>cuando tampoco lo usaba nadie</b>. "Yo le vi el potencial."</p></div>
+    <div class="card"><h3>Hermes</h3><p><b>El tercero, recién estrenado</b>: la misma apuesta por anticipación, por tercera vez.</p></div>
+  </div>
+  <ul class="clean" style="margin-top:16px">
+    <li>En <b>2023</b> era alumno de máster de IA. Hoy imparte <b>tres cursos en Boluda.com</b> y forma a empresas (Banak Importa, 40 personas).</li>
+    <li>Todo lo que enseña sale de lo que <b>ya funciona en la tienda</b>: el caso real como temario.</li>
+  </ul>
+  <div class="quote">"Tres veces he apostado por una herramienta antes de que sonara: Gemini, Claude y ahora Hermes. Las tres veces acerté."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>16</span></div>
+</section>
+
+<!-- 15 · CASO 10 -->
+<section class="slide">
+  <div class="chip">Caso 10 · La capa meta</div>
+  <h2>El <em>sistema operativo</em>: agentes con fronteras</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Adria</h3><p>Redes, LinkedIn, asistente comercial (Telegram). <b>Nunca toca el PC ni la voz.</b></p></div>
+    <div class="card"><h3>Jarvis</h3><p>Voz clonada (ElevenLabs) + HUD de escritorio. <b>Nunca toca redes sociales.</b></p></div>
+    <div class="card"><h3>Hermes</h3><p>Agente autónomo: navega, investiga, ejecuta. <b>En pruebas.</b></p></div>
+  </div>
+  <ul class="clean" style="margin-top:16px">
+    <li>Separar competencias evita que un agente publique en LinkedIn una nota de voz privada. Suena a Iron Man, <b>es contabilidad pura</b>.</li>
+    <li><b>Claude Code con memoria persistente</b> entre sesiones y entre dos máquinas: recuerda decisiones, errores y preferencias. <b>Un empleado que no olvida.</b></li>
+    <li><b>Pasamos de los GPTs a las skills de Claude</b>: de prompts sueltos que había que repetir a manuales de procedimiento versionados. Hasta una meta-skill que <b>crea skills entrevistándote</b>.</li>
+  </ul>
+  <div class="quote">"Una skill no es un prompt. Es un manual de procedimiento que la IA lee antes de tocar nada."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>17</span></div>
+</section>
+
+<!-- 16 · CICATRICES -->
+<section class="slide">
+  <div class="chip">Cicatrices · Lo que hace creíble el episodio</div>
+  <h2>Nadie se cree a quien <em>todo le funciona</em></h2>
+  <ul class="clean">
+    <li><b>El robots.txt</b> ⭐ — un mal regex propuesto por la IA, aplicado sin auditar: <b>2 días con la web desindexada</b>. "La IA es herramienta, no piloto automático."</li>
+    <li><b>La redirección que tumbó el servidor</b> — una regla de Rank Math: 3.183 hits/día, CPU reventada.</li>
+    <li><b>232 vectores duplicados en Pinecone</b> — "el serverless no borra por metadata, solo por prefijo de ID. Eso no está en la documentación de nadie."</li>
+    <li><b>La caché, mi peor enemigo de 2026 — dos veces</b>: la guerra del calendario (nonce + GET→POST) y el Guest Mode de LiteSpeed haciendo la tienda <b>invisible a los agentes de IA</b>.</li>
+    <li><b>La caída SEO de julio 2025</b> — la herida madre que originó todo el plan.</li>
+  </ul>
+  <div class="quote">"Todo script pasa por dry-run. Todo. La IA se equivoca rápido, y en producción eso se paga."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>18</span></div>
+</section>
+
+<!-- 17 · NÚMEROS -->
+<section class="slide">
+  <div class="chip">Números para soltar en el micro</div>
+  <h2>Datos, no <em>adjetivos</em></h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">33.000</div><div class="num-label">productos en la tienda</div></div>
+    <div class="card"><div class="num">719</div><div class="num-label">clusters · 5.151 keywords mapeadas</div></div>
+    <div class="card"><div class="num">+1.000</div><div class="num-label">keywords en top 3 (2023) — antes de la caída</div></div>
+    <div class="card"><div class="num">185</div><div class="num-label">vídeos transcritos como base de conocimiento</div></div>
+    <div class="card"><div class="num">7.100</div><div class="num-label">imágenes no válidas para Shopping, detectadas en una tarde</div></div>
+    <div class="card"><div class="num">2007</div><div class="num-label">ecommerce desde entonces · automatizando desde 2018</div></div>
+  </div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>19</span></div>
+</section>
+
+<!-- 19 · CIERRE -->
+<section class="slide">
+  <div class="chip">Hacia dónde va esto</div>
+  <h2>Lo <em>siguiente</em></h2>
+  <ul class="clean">
+    <li><b>AdrIA Decoradora</b>: la asesora que recomienda azulejos por chat con el catálogo completo vectorizado — decisiones técnicas reales (PEI, absorción, antideslizamiento), no un bot genérico.</li>
+    <li><b>El asistente de WhatsApp</b>: existe como <b>prototipo</b> (transcribe audios, consulta el catálogo vectorizado, cualifica al cliente), pero no llegó a producción. "Solo lo pondré en marcha cuando responda con stock real, no con respuestas genéricas."</li>
+    <li>Ir soltando compuertas: que la <b>fábrica de contenido</b> necesite cada vez menos autorizaciones sin perder la marca.</li>
+    <li><b>El simulador de estancias</b>, hecho en <b>Google AI Studio</b>: el cliente ve los productos de Adrihosan puestos en su estancia antes de comprar.</li>
+  </ul>
+  <div class="quote">"En 2023 era alumno de máster de IA. Hoy la IA edita mis vídeos, contesta mis reseñas, da de alta mis clientes en el ERP y reconstruye mi SEO. Dos años y medio. Sin humo, resultados."</div>
+  <div class="foot"><span class="brand"><b>Adrihosan</b></span><span>20</span></div>
+</section>
+
+<!-- 21 · CÓDIGO ADRIA -->
+<section class="slide cover">
+  <div class="chip">Y una cosa más</div>
+  <p style="font-size:clamp(28px,4.2vw,54px);font-weight:800;line-height:1.15;color:#fff;max-width:20ch">Esto es solo <span style="color:var(--turquesa)">la mitad</span> de lo que hago con la IA.</p>
+  <p class="sub" style="margin-top:18px;font-size:clamp(16px,2vw,22px)">La otra mitad se llama <b style="color:var(--turquesa)">Código AdrIA</b>:</p>
+  <ul class="clean" style="margin-top:22px;max-width:820px">
+    <li><b>Automatizaciones</b> como las de Adrihosan, aplicadas a la propia marca: cada vídeo genera solo su post SEO, sus publicaciones en redes y su ficha.</li>
+    <li><b>Toda la web funciona en automático con supervisión</b>: contenido, blog y publicación, con compuertas humanas.</li>
+    <li><b>Canal de YouTube</b> con ~24.000 suscriptores.</li>
+    <li><b>La academia</b>: cursos grabados sobre las automatizaciones de verdad, no sobre teoría.</li>
+    <li><b>Automatizaciones muy locas para clientes</b>…</li>
+  </ul>
+  <p style="margin-top:34px;font-size:clamp(40px,6vw,80px);font-weight:800;color:var(--turquesa);line-height:1">…</p>
+  <div class="foot"><span class="brand">Código AdrIA — IA aplicada a negocios reales · codigoadria.com · adrihosan.com · Adrihosan, S.L.</span><span>21</span></div>
+</section>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const bar=document.getElementById('bar');
+  const count=document.getElementById('count');
+  function current(){
+    const y=window.scrollY+window.innerHeight/2;
+    let i=0;
+    slides.forEach((s,k)=>{ if(s.offsetTop<=y) i=k; });
+    return i;
+  }
+  function update(){
+    const i=current();
+    count.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=(((i+1)/slides.length)*100)+'%';
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('keydown',e=>{
+    const i=current();
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){
+      e.preventDefault(); slides[Math.min(i+1,slides.length-1)].scrollIntoView({behavior:'smooth'});
+    }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){
+      e.preventDefault(); slides[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'});
+    }
+    if(e.key==='Home'){e.preventDefault();slides[0].scrollIntoView();}
+    if(e.key==='End'){e.preventDefault();slides[slides.length-1].scrollIntoView();}
+  });
+  update();
+</script>
+</body>
+</html>
